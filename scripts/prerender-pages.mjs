@@ -4,37 +4,6 @@ import path from 'node:path';
 
 const HOST = 'https://free-photo-editor.web-free.site';
 
-const faqJson = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Is Free Photo Editor really free?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Free Photo Editor runs in your browser. There is no account, no watermark, and your images are not uploaded to our servers.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What formats can I export?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'You can save edited photos as PNG, JPG, or WEBP directly from your device.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do you store my photos?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No. Editing happens locally in your browser using HTML5 canvas. Files stay on your device unless you choose to download them.',
-      },
-    },
-  ],
-};
-
 function shell({ title, description, canonical, body, extraJsonLd = [] }) {
   const ld = [
     {
@@ -163,35 +132,6 @@ for (const p of pages) {
     body: p.body,
   });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
-}
-
-const homeLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'Free Photo Editor',
-    url: HOST + '/',
-    applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Web browser',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    description:
-      'Free browser photo editor: crop, rotate, filters, layers, and download. No account, no watermark.',
-  },
-  faqJson,
-];
-
-const homePath = path.join(dist, 'index.html');
-if (fs.existsSync(homePath)) {
-  let home = fs.readFileSync(homePath, 'utf8');
-  if (!home.includes('application/ld+json')) {
-    const scripts = ldTags(homeLd);
-    home = home.replace('</head>', `${scripts}\n</head>`);
-    fs.writeFileSync(homePath, home);
-  }
-}
-
-function ldTags(items) {
-  return items.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
 }
 
 console.log('Prerendered', pages.length, 'content pages');
