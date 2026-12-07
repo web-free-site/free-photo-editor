@@ -1,10 +1,18 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { LONG_TAIL_GUIDES, buildGuideJsonLd } from './long-tail-guides.mjs';
 
 const HOST = 'https://free-photo-editor.web-free.site';
 
-function shell({ title, description, canonical, body, extraJsonLd = [] }) {
+function shell({
+  title,
+  description,
+  canonical,
+  body,
+  extraJsonLd = [],
+  ogType = 'website',
+}) {
   const ld = [
     {
       '@context': 'https://schema.org',
@@ -23,12 +31,14 @@ function shell({ title, description, canonical, body, extraJsonLd = [] }) {
   <title>${title}</title>
   <meta name="description" content="${description}" />
   <link rel="canonical" href="${canonical}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="${ogType}" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${description}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:site_name" content="Free Photo Editor" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="${title}" />
+  <meta name="twitter:description" content="${description}" />
   <link rel="stylesheet" href="/wf-site.css" />
   <script src="https://ref.web-free.site/r.js" defer></script>
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -120,8 +130,23 @@ const pages = [
   },
 ];
 
+const guidePages = LONG_TAIL_GUIDES.map((g) => ({
+  dir: g.dir,
+  title: g.title,
+  description: g.description,
+  body: g.body,
+  ogType: 'article',
+  extraJsonLd: buildGuideJsonLd({
+    title: g.title,
+    description: g.description,
+    canonical: `${HOST}/${g.dir}/`,
+    steps: g.steps,
+    faq: g.faq,
+  }),
+}));
+
 const dist = path.resolve('dist');
-for (const p of pages) {
+for (const p of [...pages, ...guidePages]) {
   const dir = path.join(dist, p.dir);
   fs.mkdirSync(dir, { recursive: true });
   const canonical = `${HOST}/${p.dir}/`;
@@ -130,8 +155,10 @@ for (const p of pages) {
     description: p.description,
     canonical,
     body: p.body,
+    extraJsonLd: p.extraJsonLd ?? [],
+    ogType: p.ogType ?? 'website',
   });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 
-console.log('Prerendered', pages.length, 'content pages');
+console.log('Prerendered', pages.length + guidePages.length, 'content pages');

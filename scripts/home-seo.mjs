@@ -131,7 +131,16 @@ export function homeSeoSectionHtml() {
 \t\t\t<li><strong>Non-destructive experiments:</strong> Duplicate a layer before heavy effects so you can compare or blend back with opacity.</li>
 \t\t\t<li><strong>Keyboard shortcuts:</strong> Press <strong>O</strong> to open a file and <strong>S</strong> to save or export (Shift+S for export), matching common desktop editors.</li>
 \t\t</ul>
-\t\t<p>Guides on this site walk through specific tasks: <a href="/online-photo-editor-no-sign-up/">using the editor without an account</a>, <a href="/how-to-crop-a-photo/">how to crop a photo</a>, and <a href="/photo-filters-in-the-browser/">applying filters in the browser</a>.</p>
+\t\t<section class="wf-home-guides" aria-labelledby="wf-home-guides-title">
+\t\t\t<h2 id="wf-home-guides-title">Guides</h2>
+\t\t\t<ul>
+\t\t\t\t<li><a href="/online-photo-editor-no-sign-up/">Online photo editor — no sign-up</a></li>
+\t\t\t\t<li><a href="/how-to-crop-a-photo/">How to crop a photo</a></li>
+\t\t\t\t<li><a href="/how-to-crop-photo-to-passport-size-online/">How to crop a photo to passport size online</a></li>
+\t\t\t\t<li><a href="/how-to-blur-part-of-a-photo-online/">How to blur part of a photo (faces or text)</a></li>
+\t\t\t\t<li><a href="/photo-filters-in-the-browser/">Photo filters in the browser</a></li>
+\t\t\t</ul>
+\t\t</section>
 \t\t${faqHtml()}
 \t</article>`;
 }
@@ -146,6 +155,9 @@ export const HOME_SEO_STYLES = `
 .wf-home-seo ol,.wf-home-seo ul{margin:0 0 1rem;padding-left:1.35rem}
 .wf-home-seo li{margin:.35rem 0}
 .wf-home-seo a{color:#0b57d0}
+.wf-home-guides{margin-top:1.75rem;padding:1rem 1.1rem;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08);border-radius:8px}
+.wf-home-guides h2{margin:0 0 .5rem;font-size:1.05rem}
+.wf-home-guides ul{margin:0;padding-left:1.25rem}
 .wf-home-faq{margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(0,0,0,.1)}
 .wf-home-faq h2{margin:0 0 1rem;font-size:1.2rem}
 .wf-home-faq__item{margin-bottom:1.1rem}
@@ -157,5 +169,6 @@ body.wf-home-guide #wf-ad-mobile{position:relative;bottom:auto}
   .wf-home-seo{background:#16181c;color:#e8e8e8;border-top-color:rgba(255,255,255,.12)}
   .wf-home-seo__lead,.wf-home-faq__item p{color:#c8c8c8}
   .wf-home-seo a{color:#8ab4f8}
+  .wf-home-guides{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
 }
 `;

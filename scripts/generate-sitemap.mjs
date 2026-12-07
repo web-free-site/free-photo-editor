@@ -7,6 +7,8 @@ const paths = [
   '/online-photo-editor-no-sign-up/',
   '/how-to-crop-a-photo/',
   '/photo-filters-in-the-browser/',
+  '/how-to-crop-photo-to-passport-size-online/',
+  '/how-to-blur-part-of-a-photo-online/',
   '/privacy/',
   '/terms/',
   '/about/',
